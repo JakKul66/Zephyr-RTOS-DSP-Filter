@@ -1,0 +1,11 @@
+&i2c1 {
+    status = "okay";
+    pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb7>;
+    pinctrl-names = "default";
+
+    temp_sensor: tmp102@48 {
+        compatible = "ti,tmp102";
+        reg = <0x48>;
+        label = "TMP102";
+    };
+};

@@ -1,0 +1,8 @@
+mach create "dsp-final"
+using sysbus
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
+sysbus LoadELF @build/zephyr/zephyr.elf
+emulation CreateServerSocketTerminal 4321 "python_bridge"
+connector Connect sysbus.usart2 python_bridge
+showAnalyzer sysbus.usart2
+echo "Type 'start'"
